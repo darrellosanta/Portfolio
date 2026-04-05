@@ -1,4 +1,5 @@
-// import React from "react";
+import React from "react";
+import Tilt from "react-parallax-tilt"; 
 
 const Hero = () => (
   <section
@@ -52,7 +53,7 @@ const Hero = () => (
               WebkitTextFillColor: "transparent",
             }}
           >
-            Darrel E.
+            Darrel E. Losanta
           </span>
         </h1>
 
@@ -76,10 +77,13 @@ const Hero = () => (
             lineHeight: "1.8",
           }}
         >
-          I build clean, responsive, and modern web experiences with a focus on
-          design, performance, and user experience.
+          Aside from web development, I also have hands-on experience in mobile device
+          repair and hardware servicing. I work on smartphone issues such as LCD
+          replacement, battery replacement, back glass repair, camera replacement,
+          charging port repair, and general troubleshooting.
         </p>
 
+        {/* BUTTONS */}
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
           <a
             href="#projects"
@@ -112,32 +116,55 @@ const Hero = () => (
           >
             Contact Me
           </a>
+
+          <a
+            href="/LOSANTADarrelResume.pdf"
+            download="LOSANTADarrelResume.pdf"
+            style={{
+              padding: "14px 28px",
+              borderRadius: "12px",
+              background: "linear-gradient(90deg, #facc15, #f97316)",
+              color: "white",
+              textDecoration: "none",
+              fontWeight: "bold",
+              boxShadow: "0 10px 25px rgba(250,204,21,0.3)",
+              transition: "0.3s ease",
+            }}
+          >
+            Download Resume
+          </a>
         </div>
       </div>
 
       {/* RIGHT SIDE */}
       <div style={{ flex: 1, minWidth: "300px", textAlign: "center" }}>
-        <div
+        <Tilt
+          tiltMaxAngleX={20}
+          tiltMaxAngleY={20}
+          perspective={1000}
+          scale={1.05}
+          transitionSpeed={400}
+          gyroscope={true}
           style={{
-            width: "320px",
-            height: "320px",
+            width: "340px",
+            height: "430px",
             margin: "0 auto",
-            borderRadius: "50%",
-            background:
-              "radial-gradient(circle at top left, #38bdf8, #8b5cf6, #0f172a)",
-            boxShadow:
-              "0 0 60px rgba(56,189,248,0.35), 0 0 100px rgba(139,92,246,0.25)",
-            border: "4px solid rgba(255,255,255,0.08)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: "5rem",
-            color: "white",
-            fontWeight: "bold",
+            borderRadius: "28px", // rectangle card
+            overflow: "hidden",
+           
+            backdropFilter: "blur(12px)",
           }}
         >
-          D
-        </div>
+          <img
+            src="/darrel.png"s
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              display: "",
+            }}
+          />
+        </Tilt>
       </div>
     </div>
   </section>

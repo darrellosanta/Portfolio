@@ -28,10 +28,8 @@ const Header = () => {
       <header className="header">
         <div className="container">
           <div className="header-inner">
-            <h2 className="logo" onClick={() => scrollToSection("home")}>
-              LOSANTA
-            </h2>
 
+            {/* NAV ONLY (tinanggal na logo) */}
             <nav className={`nav ${isMenuOpen ? "nav-open" : ""}`}>
               <a onClick={() => scrollToSection("home")}>🏠</a>
               <a onClick={() => scrollToSection("about")}>👤</a>
@@ -67,33 +65,15 @@ const Header = () => {
 
           .header-inner {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-radius: 20px;
             padding: 16px 28px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
             position: relative;
           }
 
-          .logo {
-            font-size: 1.8rem;
-            font-weight: 800;
-            background: linear-gradient(90deg, #38bdf8, #8b5cf6, #22d3ee);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            cursor: pointer;
-            letter-spacing: 1px;
-          }
-
           .nav {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
+            position: static; 
+            transform: none;
             display: flex;
             gap: 1rem;
           }
@@ -150,6 +130,8 @@ const Header = () => {
             flex-direction: column;
             gap: 5px;
             cursor: pointer;
+            position: absolute;
+            right: 20px;
           }
 
           .menu-toggle span {

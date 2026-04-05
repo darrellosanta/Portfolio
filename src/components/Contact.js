@@ -12,7 +12,10 @@ const Contact = () => {
   const [sending, setSending] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
   };
 
   const handleSubmit = (e) => {
@@ -20,25 +23,36 @@ const Contact = () => {
     setSending(true);
     setStatus("");
 
+    // 🔥 IMPORTANT: replace these with your REAL EmailJS values
+    const SERVICE_ID = "YOUR_SERVICE_ID";
+    const TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+    const PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+
     emailjs
       .send(
-        "YOUR_SERVICE_ID", // <- ilalagay mo mamaya
-        "YOUR_TEMPLATE_ID", // <- ilalagay mo mamaya
+        SERVICE_ID,
+        TEMPLATE_ID,
         {
           from_name: formData.name,
           from_email: formData.email,
           message: formData.message,
-          to_email: "losantadarrel@gmail.com",
         },
-        "YOUR_PUBLIC_KEY" // <- ilalagay mo mamaya
+        PUBLIC_KEY
       )
-      .then(() => {
+      .then((result) => {
+        console.log("SUCCESS:", result.text);
         setStatus("Message sent successfully! ✅");
         setFormData({ name: "", email: "", message: "" });
         setSending(false);
       })
-      .catch(() => {
-        setStatus("Failed to send message. ❌ Please try again.");
+      .catch((error) => {
+        console.log("EmailJS ERROR:", error);
+
+        // 🔥 REAL ERROR DISPLAY (for debugging)
+        setStatus(
+          "Failed to send message ❌ (Check EmailJS setup or console)"
+        );
+
         setSending(false);
       });
   };
@@ -46,167 +60,145 @@ const Contact = () => {
   return (
     <section id="contact" className="contact">
       <div className="container">
-        <div style={{ textAlign: "center", marginBottom: "4rem" }}>
-          <p
-            style={{
-              color: "#38bdf8",
-              letterSpacing: "2px",
-              textTransform: "uppercase",
-              marginBottom: "0.8rem",
-              fontSize: "0.95rem",
-            }}
-          >
-            Reach Out
-          </p>
-          <h2
-            style={{
-              fontSize: "2.8rem",
-              fontWeight: "700",
-              color: "white",
-            }}
-          >
-            Contact Me
-          </h2>
-        </div>
+        <h2 className="title">Contact Me</h2>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "4rem",
-            alignItems: "start",
-          }}
-        >
-          {/* LEFT SIDE */}
-          <div>
-            <h3
-              style={{
-                fontSize: "1.8rem",
-                marginBottom: "2rem",
-                color: "#e0e0e0",
-              }}
-            >
-              Contact Info
-            </h3>
-
-            <div style={{ marginBottom: "1.5rem", color: "#94a3b8" }}>
-              <strong>Email:</strong> losantadarrel@gmail.com
-            </div>
-
-            <div style={{ color: "#94a3b8" }}>
-              <strong>Phone:</strong> +63 9087631219
-            </div>
-          </div>
-
-          {/* FORM */}
-          <form
-            onSubmit={handleSubmit}
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "1rem",
-              background: "rgba(255,255,255,0.05)",
-              padding: "2rem",
-              borderRadius: "20px",
-              border: "1px solid rgba(56,189,248,0.2)",
-              backdropFilter: "blur(12px)",
-              boxShadow: "0 20px 50px rgba(0,0,0,0.25)",
-            }}
-          >
+        <form onSubmit={handleSubmit} className="form">
+          <div className="input-group">
             <input
               name="name"
               value={formData.name}
               onChange={handleChange}
-              placeholder="Your Name"
+              placeholder=" "
               required
-              style={{
-                width: "100%",
-                padding: "15px",
-                borderRadius: "12px",
-                border: "1px solid rgba(56,189,248,0.4)",
-                background: "rgba(255,255,255,0.1)",
-                color: "white",
-                outline: "none",
-              }}
             />
+            <label>Your Name</label>
+          </div>
 
+          <div className="input-group">
             <input
               name="email"
               type="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="Your Email"
+              placeholder=" "
               required
-              style={{
-                width: "100%",
-                padding: "15px",
-                borderRadius: "12px",
-                border: "1px solid rgba(56,189,248,0.4)",
-                background: "rgba(255,255,255,0.1)",
-                color: "white",
-                outline: "none",
-              }}
             />
+            <label>Your Email</label>
+          </div>
 
+          <div className="input-group">
             <textarea
               name="message"
               value={formData.message}
               onChange={handleChange}
-              placeholder="Your Message"
+              placeholder=" "
               required
-              style={{
-                width: "100%",
-                padding: "15px",
-                borderRadius: "12px",
-                border: "1px solid rgba(56,189,248,0.4)",
-                background: "rgba(255,255,255,0.1)",
-                color: "white",
-                outline: "none",
-                resize: "vertical",
-                minHeight: "140px",
-              }}
             />
+            <label>Your Message</label>
+          </div>
 
-            <button
-              type="submit"
-              className="btn"
-              disabled={sending}
-              style={{
-                width: "100%",
-                marginTop: "1rem",
-                background: "linear-gradient(45deg, #38bdf8, #8b5cf6)",
-                color: "white",
-                fontWeight: "600",
-                padding: "15px 0",
-                borderRadius: "12px",
-                cursor: sending ? "not-allowed" : "pointer",
-                opacity: sending ? 0.7 : 1,
-                boxShadow: "0 8px 25px rgba(56,189,248,0.3)",
-              }}
-            >
-              {sending ? "Sending..." : "Send Message ✉️"}
-            </button>
+          <button type="submit" disabled={sending}>
+            {sending ? "Sending..." : "Send Message ✉️"}
+          </button>
 
-            {status && (
-              <p
-                style={{
-                  marginTop: "1rem",
-                  color: "#38bdf8",
-                  fontWeight: "600",
-                  textAlign: "center",
-                }}
-              >
-                {status}
-              </p>
-            )}
-          </form>
-        </div>
+          {status && <p className="status">{status}</p>}
+        </form>
 
-        <style>{`
-          @media (max-width: 768px) {
-            .contact .container > div:nth-child(2) {
-              grid-template-columns: 1fr !important;
-            }
+        <style jsx>{`
+          .title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+          }
+
+          .form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+          }
+
+          .input-group {
+            position: relative;
+          }
+
+          input,
+          textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: rgba(255, 255, 255, 0.03);
+            color: white;
+            outline: none;
+            transition: 0.3s;
+          }
+
+          textarea {
+            min-height: 120px;
+            resize: none;
+          }
+
+          input:focus,
+          textarea:focus {
+            border: 1px solid #38bdf8;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+          }
+
+          label {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            color: #94a3b8;
+            transition: 0.3s;
+            pointer-events: none;
+          }
+
+          input:focus + label,
+          textarea:focus + label,
+          input:not(:placeholder-shown) + label,
+          textarea:not(:placeholder-shown) + label {
+            top: -10px;
+            font-size: 0.75rem;
+            color: #38bdf8;
+            background: #0f172a;
+            padding: 0 6px;
+            border-radius: 6px;
+          }
+
+          button {
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(45deg, #38bdf8, #8b5cf6);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+          }
+
+          button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.5);
+          }
+
+          button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+          }
+
+          .status {
+            text-align: center;
+            margin-top: 1rem;
+            color: #38bdf8;
           }
         `}</style>
       </div>
